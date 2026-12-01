@@ -102,9 +102,17 @@
 
     /* arquitetura */
     .arch { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
+    /* filhos de grid não podem crescer além da coluna (o <pre> e o diagrama alargavam a página no celular) */
+    .arch > *, .story > *, .try > * { min-width: 0; }
     @media (min-width: 960px) { .arch { grid-template-columns: 1.7fr 1fr; } }
     .diagram { border-radius: 20px; background: var(--s1); border: 1px solid var(--line); padding: 20px; overflow-x: auto; }
     .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+
+    @media (max-width: 640px) {
+      pre { font-size: 12px; padding: 18px; }
+      .diagram svg { min-width: 540px; }
+      .nav a, .try-reset, footer a { display: inline-block; padding: 10px 0; }
+    }
     ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: f; }
     ol.flow li { counter-increment: f; position: relative; padding: 0 0 22px 44px; font-size: 16px; }
     ol.flow li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--ac-2); color: var(--ac); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
