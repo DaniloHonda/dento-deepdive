@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dento · demonstração</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="demo/avatar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+
+<section id="home">
+<header>
+  <div class="ident"><span class="avatar-wrap"><img src="demo/avatar.svg" alt="Dento"></span><b>Dento</b></div>
+  <button class="icon-btn" id="homeNovaBtn" title="Nova conversa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+<div class="home-scroll">
+  <div class="home-hero"><h1>Oi.</h1><p>Em que posso ajudar hoje?</p></div>
+  <button class="clima-card hidden" id="homeClima" type="button" aria-expanded="false">
+    <div class="clima-topo">
+      <span class="clima-ico" id="climaIco" aria-hidden="true"></span>
+      <div class="clima-agora"><b id="climaTemp">--°</b><small id="climaDesc"></small></div>
+      <div class="clima-lado"><span id="climaCidade"></span><small id="climaMinMax"></small></div>
+    </div>
+    <div class="clima-mais hidden" id="climaMais">
+      <div class="clima-horas" id="climaHoras"></div>
+      <div class="clima-dias" id="climaDias"></div>
+      <small class="clima-fonte" id="climaFonte"></small>
+    </div>
+  </button>
+  <div class="home-chips" id="homeChips">
+    <button class="home-chip">Resumir minhas finanças</button>
+    <button class="home-chip">Agenda de amanhã</button>
+    <button class="home-chip">Revisar um script</button>
+  </div>
+  <div class="home-grid">
+    <button class="home-card" id="homeFinancas"><span class="home-ico">$</span><div><b>Finanças</b><small>Gastos e metas</small></div></button>
+    <button class="home-card" id="homeAgenda"><span class="home-ico">31</span><div><b>Agenda</b><small>Próximos eventos</small></div></button>
+    <button class="home-card" id="homeNoticias"><span class="home-ico">*</span><div><b>Notícias</b><small>Resumo do dia</small></div></button>
+    <button class="home-card" id="homeInvest"><span class="home-ico">%</span><div><b>Investimentos</b><small>Carteira e alocação</small></div></button>
+    <button class="home-card" id="homeTerm"><span class="home-ico">&gt;_</span><div><b>Terminal</b><small>Servidor</small></div></button>
+    <a class="home-card" href="#"><span class="home-ico">3D</span><div><b>Segundo cérebro</b><small>Grafo das suas notas</small></div></a>
+  </div>
+  <section class="home-recentes" id="homeRecentes"><h3>Recentes</h3><div id="homeRecentesLista"></div><button class="recentes-mais hidden" id="homeMostrarMais" type="button">Mostrar mais</button></section>
+</div>
+<div class="entrada" id="entradaHome">
+  <div class="composer">
+    <button class="circle entrada-mais" title="Anexar"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <textarea class="entrada-texto" rows="1" placeholder="Mensagem para o Dento"></textarea>
+    <button class="circle entrada-mic" title="Gravar áudio"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+    <button class="circle send entrada-enviar" title="Enviar"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+</section>
+
+<div id="ovl" class="hidden"></div>
+<aside id="side">
+  <div class="top"><b>Conversas</b>
+    <div class="acoes">
+      <button class="icon-btn" id="inicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+      <button class="icon-btn" id="closeSide" title="Fechar"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+  <button class="novo" id="novaConvBtn" style="background:var(--s2);margin-bottom:8px">+ Nova conversa</button>
+  <input id="search" type="search" placeholder="Buscar conversas e mensagens" autocomplete="off">
+<div class="agrupar" id="agruparSeletor">
+  <button data-agrupar="dia">Dia</button>
+  <button data-agrupar="tema">Tema</button>
+</div>
+  <div id="convs"></div>
+  <div class="foot">
+    <span class="nome">Danilo</span>
+    <button class="icon-btn" id="compactBtn" title="Compactar conversa atual"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>
+    <button class="icon-btn" id="anexosBtn" title="Anexos enviados"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <button class="icon-btn" id="ajustesBtn" title="Em breve" disabled>⚙</button>
+  </div>
+</aside>
+
+<div id="chat" class="hidden">
+<header>
+  <button class="icon-btn" id="menuBtn" title="Conversas">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <button class="icon-btn" id="chatInicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+  <button class="pill" id="modelBtn" title="Trocar modelo"><span id="modelName">Haiku 5.5</span></button>
+  <button class="pill" id="usageBtn" title="Uso do plano"><span id="usageTxt">--</span></button>
+  <button class="icon-btn" id="chatNovaBtn" title="Nova conversa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div class="menu hidden" id="modelMenu"></div>
+  <div class="menu hidden" id="usagePanel" style="min-width:300px"></div>
+</header>
+
+<div id="activity">
+  <div class="activity-header">
+    <span>Atividade</span>
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="activity-body">
+    <div class="activity-status" id="activityStatus"></div>
+  </div>
+</div>
+
+
+<div id="log"></div>
+<button id="toBottom" class="hidden" title="Ir para o fim"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
+<div id="composerWrap">
+  <div id="live"></div>
+  <div id="chip"><div id="chipList"></div>
+    <button id="rmChip" title="Limpar anexos">Limpar anexos</button></div>
+
+  <div id="attachMenu" class="folha hidden">
+    <div class="folha-caixa">
+      <button class="opt" id="optGal">Galeria de fotos <span>🖼️</span></button>
+      <button class="opt" id="optCam">Tirar foto <span>📷</span></button>
+      <button class="opt" id="optArq">Arquivos <span>📄</span></button>
+    </div>
+  </div>
+  <input id="fGal" type="file" accept="image/*" multiple class="hidden">
+  <input id="fCam" type="file" accept="image/*" capture="environment" class="hidden">
+  <input id="fArq" type="file" multiple class="hidden">
+
+  <div id="recBar">
+    <button class="circle" id="recCancel" title="Descartar"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="dot"></span>
+    <span class="time" id="recTime">Gravando 0:00</span>
+    <button class="circle send" id="recStop" title="Concluir e transcrever"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+
+  <div id="contBar" class="hidden">
+    <span>Conversa antiga: só leitura.</span>
+    <button id="contBtn">Continuar como conversa nova</button>
+  </div>
+  <div class="composer" id="composer">
+    <button class="circle" id="pick" title="Anexar"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <button class="circle hidden" id="clearText" title="Apagar mensagem"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <textarea id="text" rows="1" placeholder="Mensagem para o Dento"></textarea>
+    <button class="circle" id="mic" title="Gravar áudio"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+    <button class="circle send" id="send" title="Enviar"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+</div>
+
+<div id="agenda" class="hidden">
+<header>
+  <button class="icon-btn" id="agendaVoltarBtn" title="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </button>
+  <button class="icon-btn" id="agendaMenuBtn" title="Menu">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <div class="ident"><b>Agenda</b></div>
+  <button class="icon-btn" id="agendaInicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+</header>
+
+<div class="agenda-header">
+  <div class="agenda-nav"><button id="agendaHoje">Hoje</button></div>
+  <h2 id="agendaTitulo">novembro de 2026</h2>
+  <div class="agenda-nav">
+    <button id="agendaAnt">&lt;</button>
+    <button id="agendaProx">&gt;</button>
+  </div>
+  <div class="agenda-nav">
+    <button id="agendaViewDia">Dia</button>
+    <button id="agendaViewMes" class="on">Mês</button>
+    <button id="agendaViewLista">Lista</button>
+  </div>
+</div>
+
+<div class="agenda-content" id="agendaConteudo"></div>
+
+<div class="agenda-modal" id="agendaModal">
+  <div class="agenda-form" id="agendaForm">
+    <h3 id="agendaFormTitulo">Novo evento</h3>
+    <div class="agenda-form-group">
+      <label>Título *</label>
+      <input type="text" id="eventoTitulo" maxlength="200" placeholder="Título do evento">
+    </div>
+    <div class="agenda-form-group agenda-form-check">
+      <input type="checkbox" id="eventoDiaInteiro">
+      <label for="eventoDiaInteiro">Dia inteiro</label>
+    </div>
+    <div class="agenda-form-group">
+      <label>Data de início *</label>
+      <input type="date" id="eventoDataInicio">
+    </div>
+    <div class="agenda-form-group" id="eventoHoraInicioGrupo">
+      <label>Hora de início *</label>
+      <input type="time" id="eventoHoraInicio">
+    </div>
+    <div class="agenda-form-group">
+      <label>Data de término *</label>
+      <input type="date" id="eventoDataFim">
+    </div>
+    <div class="agenda-form-group" id="eventoHoraFimGrupo">
+      <label>Hora de término *</label>
+      <input type="time" id="eventoHoraFim">
+    </div>
+    <div class="agenda-form-group">
+      <label>Local</label>
+      <input type="text" id="eventoLocal" maxlength="300" placeholder="Local do evento">
+    </div>
+    <div class="agenda-form-group">
+      <label>Cor</label>
+      <select id="eventoCor">
+        <option value="azul">Azul</option>
+        <option value="verde">Verde</option>
+        <option value="roxo">Roxo</option>
+        <option value="laranja">Laranja</option>
+        <option value="vermelho">Vermelho</option>
+        <option value="cinza">Cinza</option>
+      </select>
+    </div>
+    <div class="agenda-form-group" id="eventoLembreteGrupo">
+      <label for="eventoLembrete">Lembrete</label>
+      <select id="eventoLembrete">
+        <option value="">Padrão (15 min antes)</option>
+        <option value="0">Sem lembrete</option>
+        <option value="5">5 min antes</option>
+        <option value="10">10 min antes</option>
+        <option value="15">15 min antes</option>
+        <option value="30">30 min antes</option>
+        <option value="60">1 h antes</option>
+        <option value="120">2 h antes</option>
+        <option value="1440">1 dia antes</option>
+      </select>
+    </div>
+    <div class="agenda-form-group">
+      <label>Descrição</label>
+      <textarea id="eventoDescricao" maxlength="2000" placeholder="Descrição do evento"></textarea>
+    </div>
+    <div class="agenda-form-actions">
+      <button class="btn-apagar hidden" id="eventoApagar">Apagar</button>
+      <button class="btn-cancelar" id="eventoCancelar">Cancelar</button>
+      <button class="btn-salvar" id="eventoSalvar">Salvar</button>
+    </div>
+  </div>
+</div>
+<div class="entrada" id="entradaAgenda">
+  <div class="composer">
+    <button class="circle entrada-mais" title="Anexar"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <textarea class="entrada-texto" rows="1" placeholder="Mensagem para o Dento"></textarea>
+    <button class="circle entrada-mic" title="Gravar áudio"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+    <button class="circle send entrada-enviar" title="Enviar"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+</div>
+
+
+<div id="financas" class="hidden">
+<header>
+  <button class="icon-btn" id="financasVoltarBtn" title="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </button>
+  <div class="ident"><b>Finanças</b></div>
+  <button class="icon-btn" id="financasInicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+</header>
+
+<div style="display:flex;flex-direction:column;min-height:0;flex:1;overflow-y:auto;padding:12px;gap:12px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <select id="financasMes" style="background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:9px 12px;font:inherit;font-size:14px;outline:none"></select>
+    <div id="financasAviso" class="hidden" style="color:var(--warn);font-size:12px"></div>
+  </div>
+  
+  <div class="fin-card"><div id="financasLeituras"></div></div>
+  <div class="fin-card"><h3>Mês</h3><div id="financasCabecalho"></div></div>
+  <div class="fin-card"><h3>Renda por origem</h3><div id="financasRendaOrigens"></div></div>
+  <div class="fin-card"><h3>Fluxo do mês</h3><div id="financasFluxo"></div></div>
+  <div class="fin-card"><h3>Gasto por dia</h3><div id="financasDiario"></div></div>
+  <div class="fin-card"><h3>Calendário do gasto</h3><div id="financasCalendario"></div></div>
+  <div class="fin-card"><h3>Dia da semana</h3><div id="financasDiaSemana"></div></div>
+  <div class="fin-card"><h3>Acumulado: mês atual × anterior</h3><div id="financasAcumulado"></div></div>
+  <div class="fin-card"><h3>Últimos 6 meses</h3><div id="financasMeses"></div></div>
+  <div class="fin-card"><h3>Categorias: variação vs. mês anterior</h3><div id="financasCategorias"></div></div>
+  <div class="fin-card"><h3>Recorrentes</h3><div id="financasRecorrentes"></div></div>
+  <div class="fin-card"><h3>Top 5 estabelecimentos</h3><div id="financasEstabelecimentos"></div></div>
+  <div class="fin-card"><h3>Maiores gastos</h3><div id="financasMaiores"></div></div>
+  <div class="fin-card"><h3>Compromissos e cartão</h3><div id="financasCompromissos"></div></div>
+  <div class="fin-card"><h3>Fora do padrão</h3><div id="financasForaPadrao"></div></div>
+  <div class="fin-card"><h3>Previsão de fechamento</h3><div id="financasPrevisao"></div></div>
+  <div id="financasTip" class="fin-tip" hidden></div>
+  
+  
+  <div style="background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px">
+    <h3 style="margin:0 0 8px;font-size:15px;font-weight:600">Transações</h3>
+    <input type="search" id="financasBusca" placeholder="Buscar transação" style="width:100%;background:var(--s3);border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:8px 10px;font:inherit;font-size:13px;outline:none;margin-bottom:8px">
+    <select id="financasCategoria" style="width:100%;background:var(--s3);border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:8px 10px;font:inherit;font-size:13px;outline:none;margin-bottom:8px">
+      <option value="">Todas as categorias</option>
+    </select>
+    <div id="financasTransacoes" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto"></div>
+  </div>
+</div>
+<div class="entrada" id="entradaFinancas">
+  <div class="composer">
+    <button class="circle entrada-mais" title="Anexar"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <textarea class="entrada-texto" rows="1" placeholder="Mensagem para o Dento"></textarea>
+    <button class="circle entrada-mic" title="Gravar áudio"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+    <button class="circle send entrada-enviar" title="Enviar"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+</div>
+
+<div id="investimentos" class="hidden">
+<header>
+  <button class="icon-btn" id="investVoltarBtn" title="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+  <div class="ident"><b>Investimentos</b></div>
+  <button class="icon-btn" id="investAtualizarBtn" title="Atualizar"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+</header>
+<div class="inv-scroll">
+  <div id="investAviso" class="inv-aviso hidden"></div>
+  <div class="fin-card"><div id="investTotal"></div></div>
+  <div class="fin-card"><h3>Alocação</h3><div id="investAlocacao"></div></div>
+  <div class="fin-card"><h3>Próximos vencimentos</h3><div id="investVenc"></div></div>
+  <div class="fin-card"><h3>Posições</h3><div id="investAtivos"></div></div>
+</div>
+</div>
+
+<section id="noticias" class="hidden">
+<header>
+  <button class="icon-btn" id="noticiasVoltarBtn" title="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </button>
+  <div class="ident"><b>Notícias</b></div>
+  <button class="icon-btn" id="noticiasInicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
+</header>
+
+<div id="noticiasLista" style="display:flex;flex-direction:column;min-height:0;flex:1;overflow-y:auto"></div>
+<div class="entrada" id="entradaNoticias">
+  <div class="composer">
+    <button class="circle entrada-mais" title="Anexar"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <textarea class="entrada-texto" rows="1" placeholder="Mensagem para o Dento"></textarea>
+    <button class="circle entrada-mic" title="Gravar áudio"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+    <button class="circle send entrada-enviar" title="Enviar"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </div>
+</div>
+</section>
+
+<div id="folha" class="folha hidden">
+  <div class="folha-caixa">
+    <div class="folha-titulo" id="folhaTitulo"></div>
+    <div id="folhaOpcoes"></div>
+    <button class="opt" id="folhaFechar">Cancelar</button>
+  </div>
+</div>
+<div id="dropOverlay" class="drop-overlay hidden">Solte para anexar</div>
+<script src="demo/api-falsa.js"></script>
+<script src="js/agrupar.js"></script>
+<script src="js/app.js"></script>
+<script src="js/viewport.js"></script>
+<script src="demo/demo-pos.js"></script>
+</body>
+</html>
