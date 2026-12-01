@@ -4,207 +4,401 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dento · Deep dive</title>
-  <meta name="description" content="Dento: assistente pessoal próprio, que roda em casa e funciona como app no celular. Funcionalidades, arquitetura e decisões." />
+  <meta name="description" content="Dento: o assistente pessoal que eu construí e uso todo dia. Como ele é por fora, como funciona por dentro e as decisões de engenharia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" />
   <style>
     :root {
-      --bg: #040406;
-      --panel: #0A0A0F;
-      --line: #1E1F2B;
-      --text: #D4D0C6;
-      --muted: #7A7D90;
-      --brasa: #E5383B;
-      --ciano: #3FB6C4;
-      --roxo: #8F7CF0;
+      --bg: #0B110F;
+      --bg-2: #0F1714;
+      --s1: #131D18;
+      --s2: #1A2822;
+      --line: #22332B;
+      --tx: #E8EFEA;
+      --tx-2: #A9B9AF;
+      --mu: #74877C;
+      --ac: #4FBF83;
+      --ac-2: #2E8F5F;
+      --warm: #E8B84A;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; line-height: 1.6; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-    section { padding: 72px 0; border-top: 1px solid var(--line); }
-    .lab { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: var(--brasa); }
-    h1, h2, h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; margin: 0; }
-    h1 { font-size: clamp(44px, 8vw, 88px); line-height: 0.95; margin-top: 12px; }
-    h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1; margin: 10px 0 18px; }
-    h3 { font-size: 22px; margin-bottom: 10px; }
-    p { margin: 0 0 14px; max-width: 72ch; }
-    .muted { color: var(--muted); }
-    .cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
-    .card { background: var(--panel); border: 1px solid var(--line); padding: 20px; }
-    .grid { display: grid; gap: 16px; }
-    .g2 { grid-template-columns: 1fr; }
-    .g3 { grid-template-columns: 1fr; }
-    .g4 { grid-template-columns: repeat(2, 1fr); }
-    @media (min-width: 760px) { .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } }
-    .stat { font-family: Anton, sans-serif; font-size: 56px; line-height: 1; }
-    .hero-stats { margin-top: 36px; }
-    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--ciano); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; margin: 0 6px 6px 0; }
-    .note { border-left: 3px solid var(--brasa); padding: 10px 14px; background: var(--panel); margin: 16px 0; }
-    .feat { border: 1px solid var(--line); background: var(--panel); padding: 18px; }
-    .feat h3 { font-size: 20px; color: var(--text); margin-bottom: 6px; }
-    .feat .k { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--brasa); margin-bottom: 6px; }
-    .feat p { margin: 0; font-size: 15px; }
-    ul.list, ol.steps { padding-left: 20px; margin: 0; }
-    ul.list li, ol.steps li { margin-bottom: 10px; max-width: 72ch; }
-    .flow { display: grid; gap: 10px; }
-    .flow div { border: 1px solid var(--line); padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--panel); }
-    .flow div b { color: var(--brasa); font-weight: 500; margin-right: 6px; }
-    footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    a { color: var(--ciano); }
+    body { margin: 0; background: var(--bg); color: var(--tx-2); font-family: var(--sans); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--ac); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 680px; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--tx); margin: 0; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.1; margin-bottom: 22px; }
+    h3 { font-size: 25px; line-height: 1.25; margin-bottom: 14px; }
+    em { font-style: italic; }
+    p { margin: 0 0 18px; }
+    strong { color: var(--tx); font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.84em; color: var(--tx); background: var(--s2); padding: 1px 6px; border-radius: 5px; }
+
+    /* topo */
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; font-size: 14px; }
+    .nav a { color: var(--mu); text-decoration: none; }
+    .nav a:hover { color: var(--tx); }
+    .nav .mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-2); color: var(--tx); font-weight: 600; font-size: 13px; margin-right: 10px; vertical-align: middle; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 96px; }
+    @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 1fr; padding-top: 56px; } }
+    .hero h1 { font-size: clamp(76px, 12vw, 148px); line-height: 0.9; letter-spacing: -0.035em; }
+    .hero h1 em { color: var(--ac); }
+    .hero .sub { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; color: var(--tx); margin: 28px 0 22px; max-width: 26ch; }
+    .hero .sub em { color: var(--tx-2); }
+    .hero p.intro { max-width: 48ch; }
+    .hero .meta { margin-top: 30px; font-size: 14px; color: var(--mu); line-height: 1.9; }
+    .hero .meta span + span::before { content: "·"; margin: 0 10px; color: var(--line); }
+
+    /* celulares */
+    .phone { position: relative; width: 100%; max-width: 290px; border-radius: 46px; padding: 9px; background: linear-gradient(160deg, #2a3530, #141a17 40%, #0d1210); box-shadow: 0 0 0 1px #2c3a33, 0 40px 80px -30px rgba(0,0,0,.8), 0 0 120px -40px rgba(79,191,131,.25); }
+    .phone img { border-radius: 38px; width: 100%; height: auto; }
+    .duo { position: relative; display: flex; justify-content: center; gap: 22px; }
+    .duo .phone:last-child { margin-top: 80px; }
+    @media (max-width: 640px) { .duo .phone { max-width: 46%; border-radius: 30px; padding: 6px; } .duo .phone img { border-radius: 25px; } .duo .phone:last-child { margin-top: 48px; } }
+
+    section { padding: 96px 0; }
+    section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow { font-family: var(--serif); font-style: italic; color: var(--ac); font-size: 19px; margin-bottom: 10px; }
+
+    /* um dia */
+    .day { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 56px; }
+    @media (min-width: 860px) { .day { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+    .day figure { margin: 0; }
+    .day .phone { margin: 0 auto; max-width: 270px; }
+    .day figcaption { margin-top: 28px; font-size: 16px; }
+    .day figcaption b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--tx); margin-bottom: 6px; }
+    .day .time { font-family: var(--mono); font-size: 12px; color: var(--ac); margin-bottom: 8px; display: block; }
+
+    .more { display: grid; grid-template-columns: 1fr; gap: 0 56px; margin-top: 80px; border-top: 1px solid var(--line); }
+    @media (min-width: 860px) { .more { grid-template-columns: 1fr 1fr; } }
+    .more div { padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .more div b { color: var(--tx); font-weight: 600; margin-right: 6px; }
+    .soon { margin-top: 40px; padding: 26px 28px; border-radius: 18px; background: var(--s1); border: 1px dashed #34483d; font-size: 16px; }
+    .soon h3 { font-size: 21px; margin-bottom: 8px; }
+    .soon ul { margin: 0; padding-left: 20px; }
+    .soon li { margin: 6px 0; }
+
+    /* arquitetura */
+    .arch { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
+    @media (min-width: 960px) { .arch { grid-template-columns: 1.7fr 1fr; } }
+    .diagram { border-radius: 20px; background: var(--s1); border: 1px solid var(--line); padding: 20px; overflow-x: auto; }
+    .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+    ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: f; }
+    ol.flow li { counter-increment: f; position: relative; padding: 0 0 22px 44px; font-size: 16px; }
+    ol.flow li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--ac-2); color: var(--ac); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+    /* problemas */
+    .story { display: grid; grid-template-columns: 1fr; gap: 36px; padding: 64px 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: 0; padding-top: 24px; }
+    @media (min-width: 960px) { .story { grid-template-columns: 1fr 1.05fr; gap: 64px; } .story.flip > :first-child { order: 2; } }
+    .story .num { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ac); margin-bottom: 8px; }
+    .story p { font-size: 16.5px; }
+    .story .why { color: var(--mu); font-size: 15.5px; border-left: 2px solid var(--ac-2); padding-left: 16px; }
+    pre { margin: 0; border-radius: 16px; background: #070B09; border: 1px solid var(--line); padding: 22px 24px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #C7D3CB; font-variant-ligatures: none; }
+    pre .c { color: #56685E; } pre .k { color: #B58CE8; } pre .s { color: #E8B84A; } pre .f { color: #6BCB97; }
+    .file { font-family: var(--mono); font-size: 12px; color: var(--mu); margin: 0 0 10px 4px; }
+
+    /* decisões */
+    .choices { margin-top: 36px; border-top: 1px solid var(--line); }
+    .choice { display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    @media (min-width: 860px) { .choice { grid-template-columns: 300px 1fr; } }
+    .choice h3 { font-size: 21px; margin: 0; }
+    .choice .not { display: block; font-family: var(--sans); font-size: 14px; color: var(--mu); margin-top: 6px; }
+    .choice p { margin: 0; font-size: 16px; }
+
+    footer { padding: 64px 0 80px; color: var(--mu); font-size: 14px; }
+    footer .big { font-family: var(--serif); font-size: 28px; color: var(--tx); margin-bottom: 14px; }
   </style>
 </head>
 <body>
 
-<header class="wrap" style="padding-top:56px">
-  <div class="lab">PROJETO PESSOAL · PWA · PYTHON</div>
-  <h1>Dento</h1>
-  <p style="font-size:20px;margin-top:20px;max-width:62ch">
-    Um assistente pessoal que eu mesmo construí. Ele roda no meu servidor, conversa com o agente Hermes e aparece no celular como um app instalado, com conversas, agenda, notícias, finanças e um terminal do servidor.
-  </p>
+<div class="wrap nav">
+  <a href="https://danilohonda.github.io/portifolio/">← Danilo Honda</a>
+  <span style="color:var(--mu)"><span class="mark">D</span>Projeto pessoal, 2026</span>
+</div>
+
+<header class="wrap hero">
   <div>
-    <span class="tag">Python · stdlib</span><span class="tag">HTML · CSS · JS</span><span class="tag">PWA</span><span class="tag">Web Push</span><span class="tag">SQLite</span><span class="tag">Hermes</span><span class="tag">tmux</span>
+    <h1>Den<em>to</em></h1>
+    <p class="sub">Meu assistente pessoal, rodando no meu servidor <em>e no bolso.</em></p>
+    <p class="intro">Construí o Dento porque cansei de pular entre o chat de IA, o calendário, o noticiário e o app do banco. Ele conversa com o agente Hermes e aparece no celular como um app instalado. Uso todo dia.</p>
+    <p class="intro">Aqui eu mostro como ele é por fora e, principalmente, os problemas de engenharia que tive que resolver por dentro.</p>
+    <div class="meta"><span>Python, só a biblioteca padrão</span><span>JS sem framework</span><span>PWA</span><span>SQLite</span></div>
+  </div>
+  <div class="duo">
+    <div class="phone"><img src="img/home.webp" width="780" height="1688" alt="Tela inicial do Dento: atalhos para Finanças, Agenda, Notícias, Terminal e Segundo cérebro, e as conversas recentes" /></div>
+    <div class="phone"><img src="img/conversa.webp" width="780" height="1688" alt="Uma conversa no Dento sobre o resumo semanal de recrutamento" /></div>
   </div>
 </header>
 
-<section>
+<section class="alt">
   <div class="wrap">
-    <div class="lab">01 · PARA QUE SERVE</div>
-    <h2>Um lugar só para o dia a dia</h2>
-    <p>
-      Em vez de alternar entre um chat de IA, o calendário, notícias, planilhas de gastos e um terminal, o Dento junta tudo numa tela de celular. Quem decide o que fazer continua sendo eu: o app mostra a informação e executa o que eu peço.
-    </p>
-    <p>
-      Ele também é um laboratório. Cada área nova é uma forma de testar uma ideia real de uso, e as decisões de engenharia ficam registradas em documentos no próprio repositório.
-    </p>
-    <div class="note">
-      Uso pessoal, rodando em rede privada. Não há versão pública hospedada nem dados de terceiros nesta página.
+    <div class="narrow">
+      <div class="eyebrow">por fora</div>
+      <h2>Um dia comum com ele</h2>
+      <p>As telas abaixo são do app de verdade, rodando com dados de exemplo. Nenhuma é montagem.</p>
+    </div>
+    <div class="day">
+      <figure>
+        <div class="phone"><img src="img/noticias.webp" width="780" height="1688" loading="lazy" alt="Tela de notícias do dia, com filtro por Clima, IA, Política e Mercado" /></div>
+        <figcaption><span class="time">08:10</span><b>O que aconteceu</b>Um arquivo de notícias por dia, separado em clima, IA, política e mercado. Filtro por tema e busco no título, no resumo e na fonte.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/agenda.webp" width="780" height="1688" loading="lazy" alt="Agenda do mês de dezembro com os eventos do dia" /></div>
+        <figcaption><span class="time">09:00</span><b>O que vem pela frente</b>Visões de dia, semana e mês. Os eventos que crio no app aparecem junto com os do Google Agenda, que ele só lê.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/gaveta.webp" width="780" height="1688" loading="lazy" alt="Gaveta lateral com as conversas agrupadas por tema: Agenda e tarefas, Código, Notícias e mercado, Pessoal, Power BI e Wiki" /></div>
+        <figcaption><span class="time">o dia todo</span><b>Conversas que se organizam</b>Mando a pergunta, bloqueio o celular e sigo a vida; a notificação avisa quando a resposta termina. Depois, cada conversa já está com título e no tema certo.</figcaption>
+      </figure>
+    </div>
+
+    <div class="more">
+      <div><b>Título manual vence.</b>O título e o tema vêm do modelo depois da primeira troca, mas se eu renomeio, o meu fica.</div>
+      <div><b>Fila de mensagens.</b>Posso mandar a próxima pergunta antes de a anterior terminar.</div>
+      <div><b>Voz, fotos e arquivos.</b>Ditado, imagens e anexos na mesma caixa, com arrastar e soltar no computador.</div>
+      <div><b>Histórico compacto.</b>Conversas longas viram um resumo no começo, sem trocar de chat.</div>
+      <div><b>Gastos com origem.</b>Por dia, categoria e local. Clico num total e vejo as transações que o formam.</div>
+      <div><b>Terminal do servidor.</b>Dentro do app, com sessão em tmux que sobrevive ao celular fechar.</div>
+    </div>
+
+    <div class="soon">
+      <h3>O que ele <em>ainda</em> não faz</h3>
+      <ul>
+        <li>Lembrete antes de cada compromisso e um resumo do dia por notificação.</li>
+        <li>Acompanhar investimentos: hoje não há tela nem dados disso no app.</li>
+        <li>Previsão do tempo em tempo real. O clima de hoje vem do noticiário.</li>
+        <li>Salvar conversas na minha wiki pessoal direto pelo app. Hoje quem faz isso é o agente.</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="lab">02 · FUNCIONALIDADES</div>
-    <h2>O que o app faz</h2>
-    <div class="grid g3">
-      <div class="feat">
-        <div class="k">CHAT</div>
-        <h3>Conversas com o Hermes</h3>
-        <p>Respostas em tempo real, com várias conversas em paralelo. A resposta continua sendo gerada mesmo com o app fechado, e a conversa retoma sozinha ao reabrir.</p>
-      </div>
-      <div class="feat">
-        <div class="k">ORGANIZAÇÃO</div>
-        <h3>Pastas, busca e títulos</h3>
-        <p>Conversas em pastas, com renomear, apagar, busca e exportação. Títulos e temas são gerados automaticamente, e um título manual sempre prevalece.</p>
-      </div>
-      <div class="feat">
-        <div class="k">HISTÓRICO</div>
-        <h3>Compactar sem trocar de chat</h3>
-        <p>O histórico longo vira um resumo no começo da conversa, mantendo o mesmo chat e o contexto necessário para continuar.</p>
-      </div>
-      <div class="feat">
-        <div class="k">ENTRADA</div>
-        <h3>Voz, anexos e arrastar e soltar</h3>
-        <p>Ditado por voz, envio de arquivos e imagens e anexos por arrastar e soltar no desktop, tudo na mesma caixa de mensagem.</p>
-      </div>
-      <div class="feat">
-        <div class="k">AVISOS</div>
-        <h3>Notificações confiáveis</h3>
-        <p>Web Push quando uma resposta fica pronta, com canal de Telegram como alternativa. Há fila com retry e backoff, e um health check que avisa quando o serviço cai.</p>
-      </div>
-      <div class="feat">
-        <div class="k">AGENDA</div>
-        <h3>Dia, semana e mês</h3>
-        <p>Leitura do Google Agenda em modo somente leitura, com visões por dia, semana e mês e navegação pensada para toque.</p>
-      </div>
-      <div class="feat">
-        <div class="k">NOTÍCIAS</div>
-        <h3>Feed por dia e categoria</h3>
-        <p>Tela própria, aberta pela home, com filtro por dia e categoria e busca no conteúdo.</p>
-      </div>
-      <div class="feat">
-        <div class="k">FINANÇAS</div>
-        <h3>Painel analítico</h3>
-        <p>Renda, gasto por dia, categoria e local, recorrentes e previsão. Os dados vêm de uma integração somente leitura, e a classificação de fluxo é feita pelo próprio app.</p>
-      </div>
-      <div class="feat">
-        <div class="k">SERVIDOR</div>
-        <h3>Terminal no navegador</h3>
-        <p>Acesso ao terminal do servidor com login persistente via tmux, barra de teclas para celular e copiar e colar.</p>
-      </div>
+    <div class="narrow">
+      <div class="eyebrow">por dentro</div>
+      <h2>A resposta não pertence ao celular</h2>
+      <p>Essa é a ideia que organiza todo o resto. Quem conversa com o Hermes é uma thread no servidor; o celular só acompanha o que ela produz. Por isso o app pode fechar, trocar de rede ou abrir em outra aba sem perder uma palavra.</p>
     </div>
+    <div class="arch" style="margin-top:44px">
+      <figure class="diagram" style="margin:0" role="img" aria-label="Diagrama: o celular envia a mensagem ao server.py; uma thread por conversa recebe o streaming do Hermes, repassa ao celular por SSE, grava o texto em disco a cada 3 segundos e, ao terminar, enfileira o aviso no SQLite, que dispara o Web Push.">
+        <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#74877C"/></marker>
+            <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4FBF83"/></marker>
+          </defs>
+          <g font-family="Inter, sans-serif" font-size="14" fill="#A9B9AF">
+            <rect x="20" y="150" width="140" height="170" rx="26" fill="#0B110F" stroke="#22332B"/>
+            <text x="90" y="210" text-anchor="middle" fill="#E8EFEA" font-size="15" font-weight="600">Celular</text>
+            <text x="90" y="232" text-anchor="middle">app instalado</text>
+            <text x="90" y="252" text-anchor="middle">(PWA)</text>
+
+            <rect x="230" y="40" width="230" height="390" rx="18" fill="none" stroke="#22332B" stroke-dasharray="4 6"/>
+            <text x="246" y="64" fill="#74877C" font-size="12" font-style="italic" font-family="Fraunces, serif">servidor em casa</text>
+
+            <rect x="260" y="86" width="170" height="62" rx="12" fill="#131D18" stroke="#22332B"/>
+            <text x="345" y="113" text-anchor="middle" fill="#E8EFEA" font-weight="600">server.py</text>
+            <text x="345" y="132" text-anchor="middle" font-size="12">recebe e responde</text>
+
+            <rect x="260" y="196" width="170" height="80" rx="12" fill="#131D18" stroke="#2E8F5F"/>
+            <text x="345" y="226" text-anchor="middle" fill="#E8EFEA" font-weight="600">job da conversa</text>
+            <text x="345" y="246" text-anchor="middle" font-size="12">thread própria</text>
+            <text x="345" y="263" text-anchor="middle" font-size="12">texto + assinantes</text>
+
+            <rect x="260" y="318" width="76" height="80" rx="12" fill="#131D18" stroke="#22332B"/>
+            <text x="298" y="350" text-anchor="middle" fill="#E8EFEA" font-size="12" font-weight="600">disco</text>
+            <text x="298" y="368" text-anchor="middle" font-size="11">JSON</text>
+            <text x="298" y="383" text-anchor="middle" font-size="11">atômico</text>
+
+            <rect x="354" y="318" width="76" height="80" rx="12" fill="#131D18" stroke="#22332B"/>
+            <text x="392" y="350" text-anchor="middle" fill="#E8EFEA" font-size="12" font-weight="600">avisos</text>
+            <text x="392" y="368" text-anchor="middle" font-size="11">fila</text>
+            <text x="392" y="383" text-anchor="middle" font-size="11">SQLite</text>
+
+            <rect x="560" y="150" width="180" height="96" rx="14" fill="#131D18" stroke="#22332B"/>
+            <text x="650" y="186" text-anchor="middle" fill="#E8EFEA" font-weight="600">Hermes</text>
+            <text x="650" y="206" text-anchor="middle" font-size="12">agente com LLM</text>
+            <text x="650" y="224" text-anchor="middle" font-size="12">e ferramentas</text>
+
+            <rect x="560" y="320" width="180" height="76" rx="14" fill="#131D18" stroke="#22332B"/>
+            <text x="650" y="352" text-anchor="middle" fill="#E8EFEA" font-weight="600">Web Push</text>
+            <text x="650" y="372" text-anchor="middle" font-size="12">ou Telegram</text>
+          </g>
+          <g fill="none" stroke-width="1.6">
+            <path d="M160 190 C 200 160, 220 125, 258 118" stroke="#74877C" marker-end="url(#a)"/>
+            <path d="M345 148 L345 194" stroke="#74877C" marker-end="url(#a)"/>
+            <path d="M430 222 C 490 210, 510 200, 558 194" stroke="#74877C" marker-end="url(#a)"/>
+            <path d="M558 214 C 510 222, 490 240, 432 248" stroke="#4FBF83" marker-end="url(#g)"/>
+            <path d="M258 250 C 210 258, 190 266, 162 270" stroke="#4FBF83" marker-end="url(#g)"/>
+            <path d="M310 276 L304 316" stroke="#74877C" marker-end="url(#a)"/>
+            <path d="M380 276 L386 316" stroke="#74877C" marker-end="url(#a)"/>
+            <path d="M430 358 L558 358" stroke="#74877C" marker-end="url(#a)"/>
+          </g>
+          <g font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#74877C">
+            <text x="166" y="140">pergunta</text>
+            <text x="484" y="190">pede</text>
+            <text x="470" y="262" fill="#4FBF83">texto em pedaços</text>
+            <text x="168" y="292" fill="#4FBF83">repassa</text>
+            <text x="234" y="300">a cada 3 s</text>
+            <text x="456" y="348">ao terminar</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="flow">
+        <li>O celular manda a pergunta. O servidor grava e cria um <em>job</em> para aquela conversa, numa thread só dele.</li>
+        <li>A thread recebe a resposta do Hermes aos pedaços e repassa cada um a quem estiver acompanhando.</li>
+        <li>Se a conexão cai, o celular volta dizendo quantos caracteres já tem e recebe só o que falta.</li>
+        <li>A cada 3 segundos o texto vai para o disco. Nem um reinício do servidor apaga o que já chegou.</li>
+        <li>Quando termina, a resposta é gravada, a próxima pergunta da fila começa e um aviso entra na fila de notificações.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="eyebrow">o que deu trabalho</div>
+      <h2>Quatro problemas que eu tive que resolver</h2>
+      <p>Os trechos de código são do repositório do app, só um pouco enxugados.</p>
+    </div>
+
+    <article class="story">
+      <div>
+        <div class="num">um</div>
+        <h3>A resposta morria quando eu bloqueava a tela</h3>
+        <p>Na primeira versão, o servidor repassava o streaming do Hermes direto para a requisição do celular. Bastava bloquear a tela para o sistema derrubar a conexão, e uma resposta que levava minutos, quando o agente usava ferramentas, sumia no meio.</p>
+        <p>A saída foi separar quem produz de quem lê. Cada conversa ganhou um job que guarda o texto acumulado e uma lista de assinantes, cada um com a sua fila. Quem chega atrasado recebe primeiro o que já existe, a partir do ponto que pedir, e depois os pedaços novos.</p>
+        <p class="why">Não precisei de Redis nem de broker. Para uma pessoa, um dicionário em memória com lock resolve, e a gravação parcial cobre o reinício.</p>
+      </div>
+      <div>
+        <div class="file">server.py</div>
+<pre><span class="c"># a thread do job lê o streaming do Hermes</span>
+<span class="k">for</span> raw <span class="k">in</span> resp:
+    delta = <span class="f">parse_sse</span>(raw)
+    <span class="k">with</span> LOCK_JOBS:
+        job[<span class="s">"texto"</span>] += delta
+        <span class="k">for</span> q <span class="k">in</span> job[<span class="s">"assinantes"</span>]:
+            q.<span class="f">put</span>((<span class="s">"delta"</span>, delta))
+    <span class="k">if</span> agora - ultima_gravacao &gt;= <span class="s">3</span>:
+        <span class="f">gravar_mensagem_bot</span>(cid, job[<span class="s">"texto"</span>],
+                            pendente=<span class="k">True</span>)
+
+<span class="c"># quem assina retoma de onde parou</span>
+<span class="k">with</span> LOCK_JOBS:
+    q = queue.<span class="f">Queue</span>()
+    job[<span class="s">"assinantes"</span>].<span class="f">append</span>(q)
+    ja_tem = job[<span class="s">"texto"</span>]
+<span class="f">enviar</span>({<span class="s">"d"</span>: ja_tem[desde:]})</pre>
+      </div>
+    </article>
+
+    <article class="story flip">
+      <div>
+        <div class="num">dois</div>
+        <h3>Uma segunda pergunta antes da primeira acabar</h3>
+        <p>Com o job em segundo plano, a conversa passou a ter um dono enquanto respondia, e a primeira versão simplesmente recusava uma nova mensagem com <code>409</code>. Só que é natural mandar um complemento no meio. Liberar sem controle, por outro lado, mandaria as duas perguntas ao modelo ao mesmo tempo, cada uma com um histórico diferente.</p>
+        <p>Agora cada job tem uma fila. A mensagem nova entra no histórico marcada como <code>na_fila</code>, fora do contexto, e espera. Quando a resposta anterior termina, ela é gravada, e só então a próxima começa, já enxergando essa resposta.</p>
+        <p class="why">O detalhe que importa: gravar, tirar da fila e iniciar o próximo acontecem sob o mesmo lock. Nunca existe um instante em que o job pareça livre com mensagens esperando.</p>
+      </div>
+      <div>
+        <div class="file">server.py</div>
+<pre><span class="k">def</span> <span class="f">finalizar_job</span>(cid, job, t, erro):
+    <span class="k">with</span> LOCK_JOBS:
+        job[<span class="s">"status"</span>] = <span class="s">"erro"</span> <span class="k">if</span> erro <span class="k">else</span> <span class="s">"fim"</span>
+        <span class="f">gravar_mensagem_bot</span>(cid, job[<span class="s">"texto"</span>], t)
+        <span class="k">while</span> job[<span class="s">"fila"</span>]:
+            item = job[<span class="s">"fila"</span>].<span class="f">pop</span>(<span class="s">0</span>)
+            <span class="k">try</span>:
+                <span class="f">iniciar_proximo</span>(cid, job[<span class="s">"fila"</span>], item)
+                <span class="k">break</span>
+            <span class="k">except</span> Exception:
+                <span class="k">continue</span>  <span class="c"># conversa apagada etc.</span>
+        <span class="k">for</span> q <span class="k">in</span> job[<span class="s">"assinantes"</span>]:
+            q.<span class="f">put</span>((<span class="s">"fim"</span>, <span class="k">None</span>))</pre>
+      </div>
+    </article>
+
+    <article class="story">
+      <div>
+        <div class="num">três</div>
+        <h3>Um arquivo pela metade estraga a conversa inteira</h3>
+        <p>As conversas são arquivos JSON. Com a gravação parcial a cada 3 segundos, a gravação final e o título automático rodando em threads diferentes, um processo interrompido no meio de uma escrita deixaria um arquivo truncado e ilegível.</p>
+        <p>Toda gravação escreve primeiro num arquivo temporário na mesma pasta, força o conteúdo para o disco e só então troca um pelo outro. No Linux essa troca é atômica: quem lê vê a versão antiga inteira ou a nova inteira, nunca uma mistura.</p>
+      </div>
+      <div>
+        <div class="file">server.py</div>
+<pre><span class="k">def</span> <span class="f">gravar_json</span>(caminho, obj):
+    fd, tmp = tempfile.<span class="f">mkstemp</span>(dir=caminho.parent)
+    <span class="k">try</span>:
+        <span class="k">with</span> os.<span class="f">fdopen</span>(fd, <span class="s">"w"</span>) <span class="k">as</span> f:
+            json.<span class="f">dump</span>(obj, f, ensure_ascii=<span class="k">False</span>)
+            f.<span class="f">flush</span>()
+            os.<span class="f">fsync</span>(f.<span class="f">fileno</span>())
+        os.<span class="f">replace</span>(tmp, caminho)   <span class="c"># atômico</span>
+    <span class="k">except</span>:
+        os.<span class="f">unlink</span>(tmp)
+        <span class="k">raise</span></pre>
+      </div>
+    </article>
+
+    <article class="story flip">
+      <div>
+        <div class="num">quatro</div>
+        <h3>Uma notificação que chega, e chega uma vez só</h3>
+        <p>Mandar o aviso direto do fim da resposta tinha dois defeitos: se o serviço de push falhasse naquele segundo, o aviso sumia, e se o código rodasse duas vezes, chegavam dois.</p>
+        <p>Hoje o fim da resposta só enfileira o aviso numa tabela SQLite, com uma chave de deduplicação feita da conversa e do horário da pergunta. Um despachador envia os pendentes; se falhar, tenta de novo em 2, 4, 8, 16 segundos.</p>
+        <p class="why">A mesma fila serve à checagem de saúde do servidor, que só me avisa quando o estado muda: caiu ou voltou.</p>
+      </div>
+      <div>
+        <div class="file">server.py · notify/store.py</div>
+<pre><span class="c"># fim da resposta: só enfileira</span>
+NotifyStore().<span class="f">enqueue</span>(
+    dedupe_key=<span class="s">f"chat-{cid}-{t_pergunta}"</span>,
+    channel=<span class="s">"webpush"</span>,
+    topic=<span class="s">"resposta_pronta"</span>,
+    payload={<span class="s">"conv"</span>: cid})
+
+<span class="c"># falhou: tenta de novo mais tarde</span>
+<span class="k">def</span> <span class="f">mark_failed</span>(self, msg_id, erro):
+    tentativas += <span class="s">1</span>
+    proxima = agora + <span class="f">timedelta</span>(
+        seconds=<span class="s">2</span> ** tentativas)</pre>
+      </div>
+    </article>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="lab">03 · COMO FUNCIONA</div>
-    <h2>Arquitetura</h2>
-    <div class="grid g2">
-      <div class="flow">
-        <div><b>1</b>Celular ou navegador acessam o app instalado (PWA) pela rede privada</div>
-        <div><b>2</b>server.py (Python, biblioteca padrão) atende a API e os arquivos estáticos</div>
-        <div><b>3</b>O servidor encaminha as mensagens ao gateway do Hermes e acompanha as respostas</div>
-        <div><b>4</b>Ao terminar, uma fila SQLite dispara as notificações (Web Push e Telegram)</div>
-        <div><b>5</b>Conversas são gravadas de forma atômica, com lock, para não corromper o histórico</div>
-      </div>
-      <div class="card">
-        <h3>Decisões</h3>
-        <ul class="list">
-          <li><strong>Backend em Python puro:</strong> já funciona, tem testes e trocar o backend agora traria risco sem ganho perceptível para uso pessoal.</li>
-          <li><strong>Front sem framework e sem build:</strong> arquivos estáticos servidos direto, carga rápida no celular e cache do service worker simples.</li>
-          <li><strong>Carregamento sob demanda:</strong> o grafo 3D e os gráficos de finanças só carregam quando a tela é aberta.</li>
-          <li><strong>Segurança:</strong> o app escuta só em localhost, e a origem de cada POST é conferida. O pre-commit bloqueia segredos no diff.</li>
-        </ul>
-      </div>
+    <div class="narrow">
+      <div class="eyebrow">escolhas</div>
+      <h2>O que escolhi, e do que abri mão</h2>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="lab">05 · UM DIA COM O DENTO</div>
-    <h2>O que eu uso no dia a dia</h2>
-    <div class="grid g2">
-      <div class="feat">
-        <div class="k">NOTÍCIAS</div>
-        <h3>Notícias do dia, por tema</h3>
-        <p>Cada dia tem um arquivo de notícias, com as categorias Clima, IA, Política e Mercado. Dá para filtrar por categoria e buscar no título, no resumo e na fonte. O bloco de clima vem dessas notícias: não é uma previsão do tempo em tempo real.</p>
-      </div>
-      <div class="feat">
-        <div class="k">AGENDA</div>
-        <h3>Eventos no app e no Google Agenda</h3>
-        <p>Visões de dia, semana e mês. O app cria eventos na própria agenda e lê o Google Agenda em modo somente leitura. Ainda não há lembretes automáticos antes dos compromissos.</p>
-      </div>
-      <div class="feat">
-        <div class="k">GASTOS</div>
-        <h3>De onde veio cada gasto</h3>
-        <p>Painel do mês com gastos por dia, categoria e local, além de recorrentes e uma previsão. Ao escolher uma categoria ou buscar um local, a lista mostra as transações que compõem o número, com filtros por mês.</p>
-      </div>
-      <div class="feat">
-        <div class="k">CONVERSA</div>
-        <h3>Perguntas ao Hermes</h3>
-        <p>Conversas com o agente, com pastas, busca e histórico compactado. Dá para pedir ao Hermes uma análise ou um resumo, mas a integração é feita pelo agente, e não por uma tela dedicada.</p>
-      </div>
+    <div class="choices">
+      <div class="choice"><h3>Python só com a biblioteca padrão<span class="not">em vez de FastAPI ou Flask</span></h3><p>Já funcionava e tinha testes. Trocar o backend agora traria risco sem ganho perceptível para um usuário só.</p></div>
+      <div class="choice"><h3>Front sem framework e sem build<span class="not">em vez de React ou Vite</span></h3><p>Arquivos estáticos servidos direto: carregam rápido no celular e o cache do service worker fica simples. Build só se as telas crescerem ou a carga medida ficar lenta.</p></div>
+      <div class="choice"><h3>Um JSON por conversa<span class="not">em vez de banco relacional</span></h3><p>Cada conversa é lida e gravada inteira. Com gravação atômica e lock, um arquivo por conversa é fácil de inspecionar e de copiar para o backup.</p></div>
+      <div class="choice"><h3>SQLite para os avisos<span class="not">em vez de Redis ou fila gerenciada</span></h3><p>Precisava de durabilidade, deduplicação e consulta pelo horário da próxima tentativa, sem mais um serviço rodando em casa.</p></div>
+      <div class="choice"><h3>Só na rede privada<span class="not">em vez de exposto na internet</span></h3><p>Com a origem conferida em cada POST, proteção contra path traversal nos downloads e um pre-commit que roda os testes e barra segredos no diff.</p></div>
     </div>
-
-    <h3 style="margin-top:40px">Em construção</h3>
-    <p class="muted" style="margin-bottom:16px">O que eu quero que o Dento faça e ainda não faz. Não está publicado como funcionando.</p>
-    <ul class="list">
-      <li><strong>Acompanhamento de investimentos:</strong> posição, rentabilidade e alocação. Hoje não há tela nem dados de investimentos no app.</li>
-      <li><strong>Lembretes de compromissos:</strong> aviso antes de cada evento, pelas notificações que já existem.</li>
-      <li><strong>Resumo diário:</strong> envio automático de notícias relevantes e de um resumo do dia, por notificação.</li>
-      <li><strong>Previsão do tempo:</strong> clima em tempo real para o local do dia, em vez de depender do noticiário.</li>
-      <li><strong>Salvar no segundo cérebro:</strong> gravar automaticamente as conversas importantes na wiki pessoal, que hoje é atualizada pelo agente e não pelo app.</li>
-    </ul>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Projeto pessoal de Danilo Honda. Código do app no repositório privado; esta página descreve o projeto sem expor dados, endereços ou credenciais.</p>
+    <div class="big">Quer saber mais sobre algum pedaço? <a href="https://www.linkedin.com/in/danilohonda" style="color:var(--ac)">Me chama.</a></div>
+    <p>O código do Dento fica num repositório privado. As telas desta página usam dados de exemplo, e nada aqui expõe dados, endereços ou credenciais.</p>
+    <p><a href="https://danilohonda.github.io/portifolio/">← voltar ao portfólio</a></p>
   </div>
 </footer>
 
