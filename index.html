@@ -402,5 +402,107 @@ NotifyStore().<span class="f">enqueue</span>(
   </div>
 </footer>
 
+<!-- i18n:start -->
+<script>window.__EN = {"Dento · Deep dive": "Dento · Deep dive", "← Danilo Honda": "← Danilo Honda", "<span class=\"mark\">D</span>Projeto pessoal, 2026": "<span class=\"mark\">D</span>Personal project, 2026", "Meu assistente pessoal, rodando no meu servidor <em>e no bolso.</em>": "My personal assistant, running on my home server <em>and in my pocket.</em>", "Construí o Dento porque cansei de pular entre o chat de IA, o calendário, o noticiário e o app do banco. Ele conversa com o agente Hermes e aparece no celular como um app instalado. Uso todo dia.": "I built Dento because I got tired of jumping between an AI chat, my calendar, the news and my banking app. It talks to the Hermes agent and shows up on my phone as an installed app. I use it every day.", "Aqui eu mostro como ele é por fora e, principalmente, os problemas de engenharia que tive que resolver por dentro.": "This page shows what it looks like on the outside and, above all, the engineering problems I had to solve on the inside.", "Python, só a biblioteca padrão": "Python, standard library only", "JS sem framework": "framework-free JS", "por fora": "on the outside", "Um dia comum com ele": "An ordinary day with it", "As telas abaixo são do app de verdade, rodando com dados de exemplo. Nenhuma é montagem.": "The screens below come from the real app, running on sample data. None of them are mockups.", "<span class=\"time\">08:10</span><b>O que aconteceu</b>Um arquivo de notícias por dia, separado em clima, IA, política e mercado. Filtro por tema e busco no título, no resumo e na fonte.": "<span class=\"time\">08:10</span><b>What happened</b>One news file per day, split into weather, AI, politics and markets. I filter by topic and search titles, summaries and sources.", "<span class=\"time\">09:00</span><b>O que vem pela frente</b>Visões de dia, semana e mês. Os eventos que crio no app aparecem junto com os do Google Agenda, que ele só lê.": "<span class=\"time\">09:00</span><b>What is coming up</b>Day, week and month views. Events I create in the app show up next to my Google Calendar events, which it only reads.", "<span class=\"time\">o dia todo</span><b>Conversas que se organizam</b>Mando a pergunta, bloqueio o celular e sigo a vida; a notificação avisa quando a resposta termina. Depois, cada conversa já está com título e no tema certo.": "<span class=\"time\">all day</span><b>Chats that organize themselves</b>I send a question, lock my phone and move on; a notification tells me when the reply is done. Afterwards, every chat already has a title and sits under the right topic.", "<b>Título manual vence.</b>O título e o tema vêm do modelo depois da primeira troca, mas se eu renomeio, o meu fica.": "<b>Manual titles win.</b>The model picks a title and topic after the first exchange, but if I rename a chat, my title stays.", "<b>Fila de mensagens.</b>Posso mandar a próxima pergunta antes de a anterior terminar.": "<b>Message queue.</b>I can send the next question before the previous one finishes.", "<b>Voz, fotos e arquivos.</b>Ditado, imagens e anexos na mesma caixa, com arrastar e soltar no computador.": "<b>Voice, photos and files.</b>Dictation, images and attachments in the same input, with drag and drop on desktop.", "<b>Histórico compacto.</b>Conversas longas viram um resumo no começo, sem trocar de chat.": "<b>Compact history.</b>Long chats get condensed into a summary at the top, without starting a new chat.", "<b>Gastos com origem.</b>Por dia, categoria e local. Clico num total e vejo as transações que o formam.": "<b>Traceable spending.</b>By day, category and place. I click a total and see the transactions behind it.", "<b>Terminal do servidor.</b>Dentro do app, com sessão em tmux que sobrevive ao celular fechar.": "<b>Server terminal.</b>Inside the app, with a tmux session that survives the phone going to sleep.", "O que ele <em>ainda</em> não faz": "What it does <em>not</em> do yet", "Lembrete antes de cada compromisso e um resumo do dia por notificação.": "A reminder before each event and a daily summary by notification.", "Acompanhar investimentos: hoje não há tela nem dados disso no app.": "Investment tracking: there is no screen or data for it in the app today.", "Previsão do tempo em tempo real. O clima de hoje vem do noticiário.": "Live weather forecasts. Today the weather block comes from the news feed.", "Salvar conversas na minha wiki pessoal direto pelo app. Hoje quem faz isso é o agente.": "Saving chats to my personal wiki straight from the app. Today the agent does that.", "por dentro": "on the inside", "A resposta não pertence ao celular": "The reply does not belong to the phone", "Essa é a ideia que organiza todo o resto. Quem conversa com o Hermes é uma thread no servidor; o celular só acompanha o que ela produz. Por isso o app pode fechar, trocar de rede ou abrir em outra aba sem perder uma palavra.": "This is the idea everything else is built on. A thread on the server talks to Hermes; the phone only follows what it produces. That is why the app can close, switch networks or open in another tab without losing a word.", "Celular": "Phone", "app instalado": "installed app", "servidor em casa": "home server", "recebe e responde": "receives and replies", "job da conversa": "chat job", "thread própria": "its own thread", "texto + assinantes": "text + subscribers", "disco": "disk", "atômico": "atomic", "avisos": "alerts", "fila": "queue", "agente com LLM": "LLM agent", "e ferramentas": "with tools", "ou Telegram": "or Telegram", "pergunta": "question", "pede": "asks", "texto em pedaços": "text in chunks", "repassa": "forwards", "a cada 3 s": "every 3 s", "ao terminar": "when done", "O celular manda a pergunta. O servidor grava e cria um <em>job</em> para aquela conversa, numa thread só dele.": "The phone sends the question. The server saves it and creates a <em>job</em> for that chat, on a thread of its own.", "A thread recebe a resposta do Hermes aos pedaços e repassa cada um a quem estiver acompanhando.": "The thread receives Hermes’ reply in chunks and forwards each one to whoever is following.", "Se a conexão cai, o celular volta dizendo quantos caracteres já tem e recebe só o que falta.": "If the connection drops, the phone reconnects saying how many characters it already has and receives only the rest.", "A cada 3 segundos o texto vai para o disco. Nem um reinício do servidor apaga o que já chegou.": "Every 3 seconds the text goes to disk. Not even a server restart erases what has already arrived.", "Quando termina, a resposta é gravada, a próxima pergunta da fila começa e um aviso entra na fila de notificações.": "When it finishes, the reply is saved, the next queued question starts and an alert joins the notification queue.", "o que deu trabalho": "the hard parts", "Quatro problemas que eu tive que resolver": "Four problems I had to solve", "Os trechos de código são do repositório do app, só um pouco enxugados.": "The code snippets come from the app’s repository, lightly trimmed.", "um": "one", "A resposta morria quando eu bloqueava a tela": "Replies died when I locked my screen", "Na primeira versão, o servidor repassava o streaming do Hermes direto para a requisição do celular. Bastava bloquear a tela para o sistema derrubar a conexão, e uma resposta que levava minutos, quando o agente usava ferramentas, sumia no meio.": "In the first version, the server piped Hermes’ stream straight into the phone’s request. Locking the screen was enough for the OS to drop the connection, and a reply that took minutes, when the agent used tools, vanished halfway.", "A saída foi separar quem produz de quem lê. Cada conversa ganhou um job que guarda o texto acumulado e uma lista de assinantes, cada um com a sua fila. Quem chega atrasado recebe primeiro o que já existe, a partir do ponto que pedir, e depois os pedaços novos.": "The fix was to separate the producer from the readers. Each chat got a job that keeps the accumulated text and a list of subscribers, each with its own queue. A late subscriber first gets what already exists, from whatever point it asks for, and then the new chunks.", "Não precisei de Redis nem de broker. Para uma pessoa, um dicionário em memória com lock resolve, e a gravação parcial cobre o reinício.": "No Redis, no message broker. For a single user, an in-memory dictionary with a lock is enough, and partial saves cover restarts.", "dois": "two", "Uma segunda pergunta antes da primeira acabar": "A second question before the first one ends", "Com o job em segundo plano, a conversa passou a ter um dono enquanto respondia, e a primeira versão simplesmente recusava uma nova mensagem com <code>409</code>. Só que é natural mandar um complemento no meio. Liberar sem controle, por outro lado, mandaria as duas perguntas ao modelo ao mesmo tempo, cada uma com um histórico diferente.": "With the background job, a chat had an owner while replying, and the first version simply rejected a new message with <code>409</code>. But sending a follow-up mid-reply is natural. Letting it through unchecked, on the other hand, would send both questions to the model at once, each with a different history.", "Agora cada job tem uma fila. A mensagem nova entra no histórico marcada como <code>na_fila</code>, fora do contexto, e espera. Quando a resposta anterior termina, ela é gravada, e só então a próxima começa, já enxergando essa resposta.": "Now every job has a queue. The new message enters the history flagged as <code>na_fila</code> (queued), outside the context, and waits. When the previous reply finishes, it is saved, and only then does the next one start, already seeing that reply.", "O detalhe que importa: gravar, tirar da fila e iniciar o próximo acontecem sob o mesmo lock. Nunca existe um instante em que o job pareça livre com mensagens esperando.": "The detail that matters: saving, dequeuing and starting the next job all happen under the same lock. There is never a moment when the job looks free while messages are waiting.", "três": "three", "Um arquivo pela metade estraga a conversa inteira": "A half-written file ruins the whole chat", "As conversas são arquivos JSON. Com a gravação parcial a cada 3 segundos, a gravação final e o título automático rodando em threads diferentes, um processo interrompido no meio de uma escrita deixaria um arquivo truncado e ilegível.": "Chats are JSON files. With partial saves every 3 seconds, the final save and automatic titling all running on different threads, a process interrupted mid-write would leave a truncated, unreadable file.", "Toda gravação escreve primeiro num arquivo temporário na mesma pasta, força o conteúdo para o disco e só então troca um pelo outro. No Linux essa troca é atômica: quem lê vê a versão antiga inteira ou a nova inteira, nunca uma mistura.": "Every save first writes to a temporary file in the same folder, forces it to disk and only then swaps one for the other. On Linux that swap is atomic: a reader sees the whole old version or the whole new one, never a mix.", "quatro": "four", "Uma notificação que chega, e chega uma vez só": "A notification that arrives, and arrives once", "Mandar o aviso direto do fim da resposta tinha dois defeitos: se o serviço de push falhasse naquele segundo, o aviso sumia, e se o código rodasse duas vezes, chegavam dois.": "Sending the alert straight from the end of the reply had two flaws: if the push service failed at that second, the alert was lost, and if the code ran twice, two alerts arrived.", "Hoje o fim da resposta só enfileira o aviso numa tabela SQLite, com uma chave de deduplicação feita da conversa e do horário da pergunta. Um despachador envia os pendentes; se falhar, tenta de novo em 2, 4, 8, 16 segundos.": "Now the end of a reply only enqueues the alert in a SQLite table, with a deduplication key made from the chat and the question’s timestamp. A dispatcher sends pending alerts; if one fails, it retries after 2, 4, 8, 16 seconds.", "A mesma fila serve à checagem de saúde do servidor, que só me avisa quando o estado muda: caiu ou voltou.": "The same queue serves the server health check, which only alerts me when the state changes: down or back up.", "escolhas": "choices", "O que escolhi, e do que abri mão": "What I chose, and what I gave up", "Python só com a biblioteca padrão<span class=\"not\">em vez de FastAPI ou Flask</span>": "Python with the standard library only<span class=\"not\">instead of FastAPI or Flask</span>", "Já funcionava e tinha testes. Trocar o backend agora traria risco sem ganho perceptível para um usuário só.": "It already worked and had tests. Swapping the backend now would add risk with no noticeable gain for a single user.", "Front sem framework e sem build<span class=\"not\">em vez de React ou Vite</span>": "No framework, no build step<span class=\"not\">instead of React or Vite</span>", "Arquivos estáticos servidos direto: carregam rápido no celular e o cache do service worker fica simples. Build só se as telas crescerem ou a carga medida ficar lenta.": "Static files served directly: they load fast on the phone and keep the service worker cache simple. A build step only if the screens grow or measured load times get slow.", "Um JSON por conversa<span class=\"not\">em vez de banco relacional</span>": "One JSON file per chat<span class=\"not\">instead of a relational database</span>", "Cada conversa é lida e gravada inteira. Com gravação atômica e lock, um arquivo por conversa é fácil de inspecionar e de copiar para o backup.": "Each chat is read and written as a whole. With atomic writes and a lock, one file per chat is easy to inspect and to back up.", "SQLite para os avisos<span class=\"not\">em vez de Redis ou fila gerenciada</span>": "SQLite for alerts<span class=\"not\">instead of Redis or a managed queue</span>", "Precisava de durabilidade, deduplicação e consulta pelo horário da próxima tentativa, sem mais um serviço rodando em casa.": "I needed durability, deduplication and querying by next retry time, without yet another service running at home.", "Só na rede privada<span class=\"not\">em vez de exposto na internet</span>": "Private network only<span class=\"not\">instead of exposed to the internet</span>", "Com a origem conferida em cada POST, proteção contra path traversal nos downloads e um pre-commit que roda os testes e barra segredos no diff.": "With the origin checked on every POST, path traversal protection on downloads and a pre-commit hook that runs the tests and blocks secrets in the diff.", "Quer saber mais sobre algum pedaço? <a href=\"https://www.linkedin.com/in/danilohonda\" style=\"color:var(--ac)\">Me chama.</a>": "Want to know more about any part? <a href=\"https://www.linkedin.com/in/danilohonda\" style=\"color:var(--ac)\">Get in touch.</a>", "O código do Dento fica num repositório privado. As telas desta página usam dados de exemplo, e nada aqui expõe dados, endereços ou credenciais.": "Dento’s code lives in a private repository. The screens on this page use sample data, and nothing here exposes personal data, addresses or credentials.", "<a href=\"https://danilohonda.github.io/portifolio/\">← voltar ao portfólio</a>": "<a href=\"https://danilohonda.github.io/portifolio/\">← back to the portfolio</a>", "Dento: o assistente pessoal que eu construí e uso todo dia. Como ele é por fora, como funciona por dentro e as decisões de engenharia.": "Dento: the personal assistant I built and use every day. What it looks like, how it works inside and the engineering decisions behind it.", "Tela inicial do Dento: atalhos para Finanças, Agenda, Notícias, Terminal e Segundo cérebro, e as conversas recentes": "Dento’s home screen: shortcuts to Finances, Calendar, News, Terminal and Second brain, plus recent chats", "Uma conversa no Dento sobre o resumo semanal de recrutamento": "A Dento chat about the weekly recruiting summary", "Tela de notícias do dia, com filtro por Clima, IA, Política e Mercado": "The daily news screen, filtered by Weather, AI, Politics and Markets", "Agenda do mês de dezembro com os eventos do dia": "The December calendar with the day’s events", "Gaveta lateral com as conversas agrupadas por tema: Agenda e tarefas, Código, Notícias e mercado, Pessoal, Power BI e Wiki": "Side drawer with chats grouped by topic: Calendar and tasks, Code, News and markets, Personal, Power BI and Wiki", "Diagrama: o celular envia a mensagem ao server.py; uma thread por conversa recebe o streaming do Hermes, repassa ao celular por SSE, grava o texto em disco a cada 3 segundos e, ao terminar, enfileira o aviso no SQLite, que dispara o Web Push.": "Diagram: the phone sends the message to server.py; one thread per chat receives Hermes’ stream, forwards it to the phone over SSE, writes the text to disk every 3 seconds and, when done, enqueues the alert in SQLite, which triggers Web Push."};</script>
+<script>
+(function () {
+  // Botão PT/EN. A escolha fica em localStorage("lang"), a mesma chave do portfólio.
+  var EN = window.__EN || {};
+  var NUMBERS = !!window.__I18N_NUMBERS;
+  var BLOCK = { TITLE: 1, H1: 1, H2: 1, H3: 1, H4: 1, P: 1, LI: 1, FIGCAPTION: 1, TH: 1, TD: 1, DT: 1, DD: 1, CAPTION: 1, BLOCKQUOTE: 1, BUTTON: 1, LABEL: 1, SUMMARY: 1, text: 1 };
+  var SKIP = 'script,style,pre,svg defs,#tabs,#class-table,#class-note,#cm,.cm,.i18n-toggle';
+  var LETTER = /[A-Za-zÀ-ÿ]/;
+
+  function initial() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'pt' || q === 'en') return q;
+    try { var s = localStorage.getItem('lang'); if (s === 'pt' || s === 'en') return s; } catch (e) {}
+    return (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+  }
+
+  var items = [];
+  var picked = new Set();
+  var all = [document.querySelector('title')].concat(Array.prototype.slice.call(document.body.querySelectorAll('*')));
+  function hasText(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && LETTER.test(n.textContent)) return true;
+    }
+    return false;
+  }
+  all.forEach(function (el) {
+    if (!el || el.closest(SKIP)) return;
+    for (var a = el.parentElement; a; a = a.parentElement) if (picked.has(a)) return;
+    if (BLOCK[el.tagName] || hasText(el)) {
+      if (!LETTER.test(el.textContent)) return;
+      picked.add(el);
+      var k = el.innerHTML.trim();
+      if (EN[k] != null) items.push({ el: el, pt: el.innerHTML, en: EN[k] });
+    }
+  });
+  document.querySelectorAll('[alt],[aria-label],meta[name=description]').forEach(function (el) {
+    ['alt', 'aria-label', 'content'].forEach(function (at) {
+      var v = el.getAttribute(at);
+      if (v && EN[v] != null) items.push({ el: el, attr: at, pt: v, en: EN[v] });
+    });
+  });
+
+  // números soltos (0,83 · 5.270) trocam de separador em inglês
+  var nums = [];
+  if (NUMBERS) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = w.nextNode())) {
+      var t = n.textContent;
+      if (/\d[.,]\d/.test(t) && /^[\s\d.,%·−\-–×+]+$/.test(t) && !n.parentElement.closest(SKIP)) {
+        nums.push({ node: n, pt: t, en: t.replace(/[.,]/g, function (c) { return c === '.' ? ',' : '.'; }) });
+      }
+    }
+  }
+
+  var buttons = [];
+  function apply(lang) {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    items.forEach(function (it) {
+      var v = lang === 'en' ? it.en : it.pt;
+      if (it.attr) it.el.setAttribute(it.attr, v);
+      else it.el.innerHTML = v;
+    });
+    nums.forEach(function (it) { it.node.textContent = lang === 'en' ? it.en : it.pt; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    window.__lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+  }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.i18n-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;padding:3px;border-radius:999px;' +
+    'background:rgba(20,22,28,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);' +
+    'box-shadow:0 8px 30px rgba(0,0,0,.25)}' +
+    '.i18n-toggle button{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:rgba(255,255,255,.62);' +
+    'background:transparent;border:0;border-radius:999px;padding:9px 12px;cursor:pointer}' +
+    '.i18n-toggle button:hover{color:#fff}' +
+    '.i18n-toggle button[aria-pressed=true]{background:#fff;color:#111}';
+  document.head.appendChild(css);
+  var box = document.createElement('div');
+  box.className = 'i18n-toggle';
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Idioma / Language');
+  ['pt', 'en'].forEach(function (l) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.lang = l;
+    b.textContent = l.toUpperCase();
+    b.addEventListener('click', function () { apply(l); });
+    buttons.push(b);
+    box.appendChild(b);
+  });
+  document.body.appendChild(box);
+
+  apply(initial());
+})();
+</script>
+<!-- i18n:end -->
 </body>
 </html>
