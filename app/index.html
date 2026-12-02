@@ -76,7 +76,7 @@
     <span class="nome">Danilo</span>
     <button class="icon-btn" id="compactBtn" title="Compactar conversa atual"><svg viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></button>
     <button class="icon-btn" id="anexosBtn" title="Anexos enviados"><svg viewBox="0 0 24 24"><path d="M21.4 11.1 12.2 20.3a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
-    <button class="icon-btn" id="ajustesBtn" title="Em breve" disabled>⚙</button>
+    <button class="icon-btn" id="ajustesBtn" title="Personalizar o Dento">⚙</button>
   </div>
 </aside>
 
@@ -86,7 +86,7 @@
     <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <button class="icon-btn" id="chatInicioBtn" title="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>
-  <button class="pill" id="modelBtn" title="Trocar modelo"><span id="modelName">Haiku 5.5</span></button>
+  <button class="pill" id="modelBtn" title="Trocar modelo"><span id="modelName">Opus 5.5</span></button>
   <button class="pill" id="usageBtn" title="Uso do plano"><span id="usageTxt">--</span></button>
   <button class="icon-btn" id="chatNovaBtn" title="Nova conversa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <div class="menu hidden" id="modelMenu"></div>
@@ -346,6 +346,37 @@
   </div>
 </div>
 <div id="dropOverlay" class="drop-overlay hidden">Solte para anexar</div>
+<div class="agenda-modal" id="harnessModal">
+  <div class="agenda-form harness-form">
+    <h3>Personalizar o Dento</h3>
+    <div class="agenda-form-group">
+      <label for="harnessModelo">Modelo padrão</label>
+      <select id="harnessModelo"></select>
+      <small class="harness-ajuda">Usado nas conversas novas. Opus é o mais capaz; Haiku é rápido mas erra mais.</small>
+    </div>
+    <div class="agenda-form-group">
+      <label for="harnessInstrucoes">Instruções pessoais</label>
+      <textarea id="harnessInstrucoes" maxlength="8000" rows="8" placeholder="Ex.: Sou analista de dados na XP. Respostas curtas, em tópicos. Em finanças, compare sempre com o mês anterior. Não sugira cortar a academia."></textarea>
+      <small class="harness-ajuda">Vão junto de toda mensagem, como as instruções de projeto aqui do Claude.</small>
+    </div>
+    <div class="agenda-form-group">
+      <label>Dados que o Dento busca sozinho quando a pergunta pede</label>
+      <div class="harness-fontes" id="harnessFontes"></div>
+    </div>
+    <div class="agenda-form-group">
+      <label for="harnessTeste">Ver o que o modelo recebe</label>
+      <div class="harness-teste">
+        <input type="text" id="harnessTeste" placeholder="Ex.: Resumir minhas finanças">
+        <button type="button" id="harnessTestar">Ver</button>
+      </div>
+      <pre class="harness-previa hidden" id="harnessPrevia"></pre>
+    </div>
+    <div class="agenda-form-actions">
+      <button class="btn-cancelar" id="harnessCancelar">Cancelar</button>
+      <button class="btn-salvar" id="harnessSalvar">Salvar</button>
+    </div>
+  </div>
+</div>
 <script src="demo/api-falsa.js"></script>
 <script src="js/agrupar.js"></script>
 <script src="js/app.js"></script>

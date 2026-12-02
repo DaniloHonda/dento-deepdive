@@ -394,3 +394,12 @@
   #toast span { overflow-wrap: anywhere; min-width: 0; }
   #toast small { display: block; color: var(--mu); font-size: 11px; margin-top: 2px; }
   #toast button { flex: none; background: var(--ac); color: #08130d; border: 0; border-radius: 10px; padding: 7px 11px; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* personalizar (harness) */
+.harness-ajuda { display: block; margin-top: 6px; font-size: 12px; color: var(--mu); line-height: 1.4; }
+.harness-fontes { display: flex; flex-wrap: wrap; gap: 8px; }
+.agenda-form-group .harness-fonte { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; background: var(--s2); border: 1px solid var(--line); border-radius: 10px; color: var(--tx); font-size: 14px; cursor: pointer; }
+.agenda-form-group .harness-fonte input { width: auto; }
+.harness-teste { display: flex; gap: 8px; }
+.harness-teste button { flex: none; padding: 0 16px; border: 0; border-radius: 10px; background: var(--s3); color: var(--tx); font: inherit; font-weight: 600; cursor: pointer; }
+.harness-previa { margin: 8px 0 0; padding: 10px 12px; max-height: 260px; overflow: auto; background: var(--s2); border: 1px solid var(--line); border-radius: 10px; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }

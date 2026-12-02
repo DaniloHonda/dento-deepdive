@@ -6,7 +6,7 @@ const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><r
 const log = $('log');
 let convId = localStorage.getItem('convId') || newId();
 let messages = [];   // [{role:'me'|'bot', text, imgs?, files?, t, err?}]
-let model = localStorage.getItem('modelo') || 'claude-haiku-5-5';
+let model = localStorage.getItem('modelo') || 'claude-opus-5-5';
 let busy = false, readOnly = false, pendings = [], cancelled = false, ctrl = null;
 const emCurso = new Map();  // id da conversa -> {lista, ctx, ctrl}: respostas em andamento (uma por conversa)
 let contexto = '';   // histórico antigo que vai junto na próxima mensagem (não aparece no chat)
@@ -679,7 +679,9 @@ $('modelBtn').onclick = (e) => {
   closeMenus();
   if (!aberto) { renderModelMenu(); $('modelMenu').classList.remove('hidden'); }
 };
-$('modelName').textContent = MODELS[model] || 'Haiku 5.5';
+$('modelName').textContent = MODELS[model] || 'Opus 5.5';
+// sem escolha salva neste aparelho, segue o modelo padrão configurado em Personalizar
+if (!localStorage.getItem('modelo')) api('/api/harness').then(h => { if (MODELS[h.modelo_padrao]) { model = h.modelo_padrao; $('modelName').textContent = MODELS[model]; } }).catch(() => {});
 
 // ----- uso do plano -----
 function winRow(j) {
@@ -2403,3 +2405,49 @@ $('homeInvest').onclick = showInvestimentos;
 $('investVoltarBtn').onclick = showHome;
 $('investAtualizarBtn').onclick = () => carregarInvestimentos(true);
 carregarClima();
+
+
+// ----- personalizar (harness) -----
+const HARNESS_FONTES = { financas: 'Finanças', investimentos: 'Investimentos', agenda: 'Agenda', clima: 'Clima' };
+async function abrirHarness() {
+  let h;
+  try { h = await api('/api/harness'); } catch (e) { toast('Não consegui abrir: ' + e.message); return; }
+  const sel = $('harnessModelo'); sel.replaceChildren();
+  Object.entries(h.modelos || MODELS).forEach(([id, nome]) => { const o = document.createElement('option'); o.value = id; o.textContent = nome; sel.appendChild(o); });
+  sel.value = h.modelo_padrao;
+  $('harnessInstrucoes').value = h.instrucoes || '';
+  const box = $('harnessFontes'); box.replaceChildren();
+  Object.entries(HARNESS_FONTES).forEach(([id, nome]) => {
+    const l = document.createElement('label'); l.className = 'harness-fonte';
+    const c = document.createElement('input'); c.type = 'checkbox'; c.dataset.fonte = id; c.checked = h.contextos?.[id] !== false;
+    l.append(c, document.createTextNode(nome)); box.appendChild(l);
+  });
+  $('harnessPrevia').classList.add('hidden');
+  closeSide();
+  $('harnessModal').classList.add('on');
+}
+async function salvarHarness() {
+  const contextos = {};
+  document.querySelectorAll('#harnessFontes input').forEach(c => { contextos[c.dataset.fonte] = c.checked; });
+  const corpo = { modelo_padrao: $('harnessModelo').value, instrucoes: $('harnessInstrucoes').value, contextos };
+  try {
+    const h = await api('/api/harness', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+    model = h.modelo_padrao; localStorage.setItem('modelo', model); $('modelName').textContent = MODELS[model] || model;
+    $('harnessModal').classList.remove('on');
+    toast('Personalização salva');
+  } catch (e) { toast('Não salvou: ' + e.message); }
+}
+async function testarHarness() {
+  const t = $('harnessTeste').value.trim(); if (!t) return;
+  const pre = $('harnessPrevia'); pre.textContent = 'Buscando os dados…'; pre.classList.remove('hidden');
+  try {
+    const r = await api('/api/harness/previa?texto=' + encodeURIComponent(t));
+    pre.textContent = (r.fontes.length ? 'Fontes: ' + r.fontes.map(f => HARNESS_FONTES[f]).join(', ') : 'Nenhuma fonte de dados para esse texto') + '\n\n' + r.sistema;
+  } catch (e) { pre.textContent = 'Falhou: ' + e.message; }
+}
+$('ajustesBtn').onclick = abrirHarness;
+$('harnessSalvar').onclick = salvarHarness;
+$('harnessCancelar').onclick = () => $('harnessModal').classList.remove('on');
+$('harnessTestar').onclick = testarHarness;
+$('harnessTeste').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); testarHarness(); } });
+$('harnessModal').onclick = (e) => { if (e.target === $('harnessModal')) $('harnessModal').classList.remove('on'); };
